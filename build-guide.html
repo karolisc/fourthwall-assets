@@ -368,6 +368,86 @@
     .not-selected .watch-button {
         transition: all 0.5s ease-in-out;
     }
+
+    #shot-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    #shot-bar button {
+        font-size: 1.1rem;
+        font-weight: bolder;
+        border-radius: 12px;
+        border: 1px solid black;
+        background-color: #1aff00;
+        cursor: pointer;
+        padding: 6px 16px;
+    }
+
+    #shot-bar button:disabled {
+        opacity: 0.35;
+        cursor: default;
+    }
+
+    #shot-bar .danger {
+        background-color: #ff4d4d;
+    }
+
+    #shot-counter {
+        font-weight: bolder;
+        min-width: 70px;
+        text-align: center;
+    }
+
+    #shot-persist-note {
+        font-size: 0.8rem;
+        font-style: italic;
+        opacity: 0.7;
+    }
+
+    #shot-strip {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    #shot-strip .thumb {
+        position: relative;
+        cursor: pointer;
+        border: 3px solid transparent;
+        border-radius: 6px;
+    }
+
+    #shot-strip .thumb.active {
+        border-color: #1aff00;
+    }
+
+    #shot-strip .thumb img {
+        width: 150px;
+        height: 85px;
+        object-fit: cover;
+        display: block;
+        border: 1px solid black;
+    }
+
+    #shot-strip .thumb .del {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background: #ff4d4d;
+        border: 1px solid black;
+        color: black;
+        font-weight: bolder;
+        cursor: pointer;
+        border-radius: 6px;
+        padding: 0 6px;
+        line-height: 1.4;
+    }
 </style>
 <body>
     <div id="main">
@@ -381,9 +461,18 @@
         <a href ="https://forms.gle/2UUt6Jb9KvKQr4C19">Submit your own builds here!</a> or <a href="https://forms.gle/WwBPZTSBUUcXpPoP9">Report an issue here.</a></div>
         
         <label for="file-upload" class="custom-file-upload">
-            Upload Screenshot of Perks Panel
+            Upload Screenshot(s) of Perks Panel — up to 6 saved
         </label>
-        <input id="file-upload" type="file" onchange="onFileSelected(event)">
+        <input id="file-upload" type="file" multiple onchange="onFileSelected(event)">
+        <div id="shot-bar">
+            <button id="shot-prev" type="button" title="Previous screenshot">&#9664;</button>
+            <span id="shot-counter">0 / 0</span>
+            <button id="shot-next" type="button" title="Next screenshot">&#9654;</button>
+            <button id="shot-remove" type="button" class="danger" title="Remove current screenshot">Remove</button>
+            <button id="shot-clear" type="button" class="danger" title="Clear all screenshots">Clear all</button>
+            <span id="shot-persist-note"></span>
+        </div>
+        <div id="shot-strip"></div>
         <!-- <canvas style="display: none;"></canvas> -->
         <img id="myimage" style="display: none;">
         <div id="perk-grid"></div>
@@ -601,23 +690,136 @@
     window.addEventListener("resize", setSizeProps);
     window.addEventListener("scroll", setSizeProps);
 
+    const MAX_SHOTS = 6;
+    var shots = [];
+    var currentShot = -1;
+    var shotDB = null;
+
+    function openShotDB() {
+        return new Promise(function(resolve) {
+            try {
+                if (!window.indexedDB) { shotDB = null; resolve(); return; }
+                var req = indexedDB.open('fw-build-guide-shots', 1);
+                req.onupgradeneeded = function(e) {
+                    var db = e.target.result;
+                    if (!db.objectStoreNames.contains('shots')) db.createObjectStore('shots', { keyPath: 'id' });
+                };
+                req.onsuccess = function(e) { shotDB = e.target.result; resolve(); };
+                req.onerror = function(e) { shotDB = null; resolve(); };
+            } catch (e) { shotDB = null; resolve(); }
+        });
+    }
+
+    function dbAll() {
+        return new Promise(function(resolve) {
+            if (!shotDB) { resolve([]); return; }
+            var r = shotDB.transaction('shots').objectStore('shots').getAll();
+            r.onsuccess = function() { resolve(r.result || []); };
+            r.onerror = function() { resolve([]); };
+        });
+    }
+    function dbPut(shot) { if (shotDB) shotDB.transaction('shots', 'readwrite').objectStore('shots').put(shot); }
+    function dbDelete(id) { if (shotDB) shotDB.transaction('shots', 'readwrite').objectStore('shots').delete(id); }
+    function dbClearShots() { if (shotDB) shotDB.transaction('shots', 'readwrite').objectStore('shots').clear(); }
+
     function onFileSelected(event) {
-        var selectedFile = event.target.files[0];
-        var reader = new FileReader();
+        var files = Array.from(event.target.files || []);
+        event.target.value = '';
+        files.forEach(function(file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                addShot({ id: Date.now() + '-' + Math.random().toString(36).slice(2), name: file.name, addedAt: Date.now(), dataUrl: e.target.result });
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 
+    function addShot(shot) {
+        if (shots.length >= MAX_SHOTS) { window.alert('Screenshot limit is ' + MAX_SHOTS + '. Remove one first.'); return; }
+        if (shots.some(function(s) { return s.dataUrl === shot.dataUrl; })) return;
+        shots.push(shot);
+        dbPut(shot);
+        showShot(shots.length - 1);
+    }
+
+    function removeShot(id) {
+        var idx = shots.findIndex(function(s) { return s.id === id; });
+        if (idx === -1) return;
+        shots.splice(idx, 1);
+        dbDelete(id);
+        if (!shots.length) { currentShot = -1; clearRecognition(); renderShotBar(); return; }
+        showShot(Math.min(idx, shots.length - 1));
+    }
+
+    function clearShots() {
+        dbClearShots();
+        shots = [];
+        currentShot = -1;
+        clearRecognition();
+        renderShotBar();
+    }
+
+    function clearRecognition() {
+        var canvas = document.querySelector('canvas');
+        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById('perk-grid').innerHTML = '';
+        document.getElementById('build-options').innerHTML = '';
+        document.getElementById('missing-perks').innerHTML = '';
+        selectedElement = null;
+        document.getElementById("myimage").removeAttribute('src');
+    }
+
+    function showShot(index) {
+        if (!shots.length) { currentShot = -1; clearRecognition(); renderShotBar(); return; }
+        currentShot = ((index % shots.length) + shots.length) % shots.length;
+        renderShotBar();
+        var shot = shots[currentShot];
         var imgtag = document.getElementById("myimage");
-        imgtag.title = selectedFile.name;
-
-        reader.onload = function(event) {
-            imgtag.src = event.target.result;
+        imgtag.title = shot.name;
+        var loader = new Image();
+        loader.onload = function() {
+            imgtag.src = shot.dataUrl;
+            recognizeImage(loader);
         };
+        loader.onerror = function() {
+            window.alert('Stored screenshot "' + shot.name + '" failed to load; removing it.');
+            removeShot(shot.id);
+        };
+        loader.src = shot.dataUrl;
+    }
 
-        imgtag.onload = function() {
+    function renderShotBar() {
+        document.getElementById('shot-counter').innerText = (currentShot >= 0 ? (currentShot + 1) : 0) + ' / ' + shots.length;
+        document.getElementById('shot-prev').disabled = shots.length < 2;
+        document.getElementById('shot-next').disabled = shots.length < 2;
+        document.getElementById('shot-remove').disabled = shots.length === 0;
+        document.getElementById('shot-clear').disabled = shots.length === 0;
+        var strip = document.getElementById('shot-strip');
+        strip.innerHTML = '';
+        shots.forEach(function(s, i) {
+            var thumb = document.createElement('div');
+            thumb.className = 'thumb' + (i === currentShot ? ' active' : '');
+            thumb.title = s.name;
+            var im = document.createElement('img');
+            im.src = s.dataUrl;
+            thumb.appendChild(im);
+            var del = document.createElement('button');
+            del.className = 'del';
+            del.innerHTML = '&#10005;';
+            del.title = 'Remove this screenshot';
+            del.addEventListener('click', function(e) { e.stopPropagation(); removeShot(s.id); });
+            thumb.appendChild(del);
+            thumb.addEventListener('click', function() { showShot(i); });
+            strip.appendChild(thumb);
+        });
+    }
+
+    function recognizeImage(image) {
             const canvas = document.querySelector('canvas');
             const ctx = canvas.getContext("2d", { willReadFrequently: true });
             
             // Get the image element
-            const image = document.getElementById('myimage');
             var imgWidth = image.width;
             var imgHeight = image.height;
             canvas.width = parseInt(supportedResolutions[imgHeight] ? supportedResolutions[imgHeight].width : image.widt);
@@ -704,11 +906,26 @@
                 } 
             }
 
+            selectedElement = null;
+            document.getElementById('missing-perks').innerHTML = '';
             displayBuildOptions();
-        }
-
-        reader.readAsDataURL(selectedFile);
     }
+
+    document.getElementById('shot-prev').addEventListener('click', function() { if (shots.length) showShot(currentShot - 1); });
+    document.getElementById('shot-next').addEventListener('click', function() { if (shots.length) showShot(currentShot + 1); });
+    document.getElementById('shot-remove').addEventListener('click', function() { if (currentShot >= 0 && currentShot < shots.length) removeShot(shots[currentShot].id); });
+    document.getElementById('shot-clear').addEventListener('click', clearShots);
+
+    openShotDB().then(function() {
+        if (!shotDB) document.getElementById('shot-persist-note').innerText = 'saving needs https or localhost';
+        dbAll().then(function(stored) {
+            stored.sort(function(a, b) { return (a.addedAt || 0) - (b.addedAt || 0); });
+            stored.slice(0, MAX_SHOTS).forEach(function(s) { shots.push(s); });
+            if (stored.length > MAX_SHOTS) stored.slice(MAX_SHOTS).forEach(function(s) { dbDelete(s.id); });
+            if (shots.length) showShot(shots.length - 1);
+            else renderShotBar();
+        });
+    });
 
     function displayBuildOptions() {
         var buildButtons = [];
