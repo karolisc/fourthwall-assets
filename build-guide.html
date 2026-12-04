@@ -374,7 +374,7 @@
         <div id="missing-perks"></div>
         <div><a href="/pages/build-guide-all">Browse Build Guides Here</a></div>
         <canvas id="uploaded-file"></canvas>
-        <div style="text-align: center;">Supported resolution heights are 1440 (200% UI), 1080 (150% UI), 720 (100% UI), non-16:9 aspect ratios are experimental.<br>
+        <div style="text-align: center;">Supported resolution heights are 2160 (200% UI), 1440 (200% UI), 1080 (150% UI), 720 (100% UI), non-16:9 aspect ratios are experimental.<br>
         Add <b>&#x0022?no-strict&#x0022</b> to the URL if using modded perk locations (like random perks).<br>
         For a sample screenshot to test with, download <a href="https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/assets/build_guide_support/sample.png">this image</a>.<br>
         <a href ="https://forms.gle/2UUt6Jb9KvKQr4C19">Submit your own builds here!</a> or <a href="https://forms.gle/WwBPZTSBUUcXpPoP9">Report an issue here.</a></div>
@@ -423,6 +423,9 @@
         },
         720: {
             width: 1280
+        },
+        2160: {   // local addition: 4K@200% capture — grid scales exactly 1.5x from 1440 calibration (verified in-browser)
+            width: 3840
         }
     }
 
