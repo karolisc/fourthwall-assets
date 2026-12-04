@@ -390,16 +390,17 @@
     </div>
 </body>
 <script>
-    // LOCAL DEV
-    // fetch('./build_guide/build-defs.json').then((response) => response.json()).then((json) => { builds = json; });
-    // fetch('./build_guide/build-dna.json').then((response) => response.json()).then((json) => { perks_dna = json; });
-    // fetch('./build_guide/build-seed-pixels.json').then((response) => response.json()).then((json) => { seedPixels = json; });
-    // fetch('./build_guide/perk-locations.json').then((response) => response.json()).then((json) => { perkLocations = json; });
+    // LOCAL (docker-compose / same-origin) — swap back to raw.githubusercontent for hosted use
+    fetch('./build_guide/build-defs.json').then((response) => response.json()).then((json) => { builds = json; });
+    fetch('./build_guide/build-dna.json').then((response) => response.json()).then((json) => { perks_dna = json; });
+    fetch('./build_guide/build-seed-pixels.json').then((response) => response.json()).then((json) => { seedPixels = json; });
+    fetch('./build_guide/perk-locations.json').then((response) => response.json()).then((json) => { perkLocations = json; });
 
-    fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-defs.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { builds = json; });
-    fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-dna.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { perks_dna = json; });
-    fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-seed-pixels.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { seedPixels = json; });
-    fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/perk-locations.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { perkLocations = json; });
+    // REMOTE (GitHub raw) — used when the page runs on fourthwall.com
+    // fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-defs.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { builds = json; });
+    // fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-dna.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { perks_dna = json; });
+    // fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/build-seed-pixels.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { seedPixels = json; });
+    // fetch('https://raw.githubusercontent.com/aldenpotamus/fourthwall-assets/main/build_guide/perk-locations.json', {cache: "no-store"}).then((response) => response.json()).then((json) => { perkLocations = json; });
 
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
