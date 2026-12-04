@@ -1,2 +1,5 @@
 build_guide/perks
 build_guide/perks/*
+
+# local code-knowledge graph artifacts (graphify), never part of the site
+graphify-out/
