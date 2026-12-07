@@ -1,0 +1,88 @@
+===== 3840x2160 2560x1440 ui200.png: scale 1.500, pitch 204.0x228.0, refined origin (1741,1012) avgMin 461.0 =====
+  cells w/ no icon (maxlum<120): 38 -> [(0, 0, 'Sprint', 167), (0, 1, 'Mana Growth', 89), (0, 2, 'Steady Aim', 43), (0, 3, 'Back Protection', 436), (0, 4, 'Septic Shock', 271), (0, 5, 'Leapfrog', 309), (0, 6, 'Coagulation', 191), (0, 7, 'Potion Throw', 224), (1, 1, 'Magic Fuel', 338), (1, 3, 'Defensive Training', 892), (1, 4, 'Poisonous', 710), (1, 5, 'Avid Learner', 604), (1, 6, 'Glass Cannon', 619), (1, 7, 'Overload', 220), (2, 0, 'Vampire', 128), (2, 1, 'Thrifty', 252), (2, 2, 'Longer Weapons', 125), (2, 3, 'Manual Control', 178), (2, 4, 'Toxic Leech', 336), (2, 5, 'Initiator', 360), (2, 6, 'Blood Magic', 310), (2, 7, 'Lone Wolf', 18), (3, 0, 'Organic Armor', 343), (3, 1, 'Blink', 758), (3, 2, 'Proximity Shot', 215), (3, 3, 'Human Ballista', 661), (3, 4, 'Epidemic', 403), (3, 5, 'Volatile Reaction', 472), (3, 6, 'Specialist', 431), (3, 7, 'Inertia', 540), (4, 0, 'Berserk', 1050), (4, 1, 'Mana Collector', 1180), (4, 2, 'Exploit Weakness', 973), (4, 3, 'Fortress Master', 863), (4, 4, 'Potent Toxins', 839), (4, 5, 'Big Game Hunter', 680), (4, 6, 'Night Owl', 803), (4, 7, 'Dont Panic', 866)]
+  cells w/ dist>250: 28 -> [(0, 3, 'Back Protection', 436, 1533), (0, 4, 'Septic Shock', 271, 1258), (0, 5, 'Leapfrog', 309, 1323), (1, 1, 'Magic Fuel', 338, 1609), (1, 2, 'Third Eye', 298, 1185), (1, 3, 'Defensive Training', 892, 1596), (1, 4, 'Poisonous', 710, 1359), (1, 5, 'Avid Learner', 604, 1405), (1, 6, 'Glass Cannon', 619, 1145), (2, 1, 'Thrifty', 252, 700), (2, 4, 'Toxic Leech', 336, 1233), (2, 5, 'Initiator', 360, 1300), (2, 6, 'Blood Magic', 310, 931), (3, 0, 'Organic Armor', 343, 1211), (3, 1, 'Blink', 758, 1626), (3, 3, 'Human Ballista', 661, 1266), (3, 4, 'Epidemic', 403, 1132), (3, 5, 'Volatile Reaction', 472, 1854), (3, 6, 'Specialist', 431, 1431), (3, 7, 'Inertia', 540, 1127), (4, 0, 'Berserk', 1050, 1135), (4, 1, 'Mana Collector', 1180, 1418), (4, 2, 'Exploit Weakness', 973, 1129), (4, 3, 'Fortress Master', 863, 1288), (4, 4, 'Potent Toxins', 839, 1167), (4, 5, 'Big Game Hunter', 680, 961), (4, 6, 'Night Owl', 803, 1121), (4, 7, 'Dont Panic', 866, 1196)]
+  cells w/ dist<=150: 5
+   r0c0 d 167 2nd  558 Sprint                       bright 0.00 maxl 89
+   r0c1 d  89 2nd 1553 Mana Growth                  bright 0.00 maxl 89
+   r0c2 d  43 2nd 1575 Steady Aim                   bright 0.00 maxl 89
+   r0c3 d 436 2nd 1533 Back Protection              bright 0.00 maxl 89
+   r0c4 d 271 2nd 1258 Septic Shock                 bright 0.00 maxl 89
+   r0c5 d 309 2nd 1323 Leapfrog                     bright 0.00 maxl 89
+   r0c6 d 191 2nd 1568 Coagulation                  bright 0.00 maxl 89
+   r0c7 d 224 2nd  757 Potion Throw                 bright 0.00 maxl 89
+   r1c0 d 246 2nd  945 Bodybuilder                  bright 0.00 maxl 128
+   r1c1 d 338 2nd 1609 Magic Fuel                   bright 0.00 maxl 51
+   r1c2 d 298 2nd 1185 Third Eye                    bright 0.00 maxl 197
+   r1c3 d 892 2nd 1596 Defensive Training           bright 0.00 maxl 51
+   r1c4 d 710 2nd 1359 Poisonous                    bright 0.00 maxl 51
+   r1c5 d 604 2nd 1405 Avid Learner                 bright 0.00 maxl 51
+   r1c6 d 619 2nd 1145 Glass Cannon                 bright 0.00 maxl 51
+   r1c7 d 220 2nd 1732 Overload                     bright 0.00 maxl 50
+   r2c0 d 128 2nd  959 Vampire                      bright 0.00 maxl 51
+   r2c1 d 252 2nd  700 Thrifty                      bright 0.00 maxl 51
+   r2c2 d 125 2nd  650 Longer Weapons               bright 0.00 maxl 51
+   r2c3 d 178 2nd  512 Manual Control               bright 0.00 maxl 51
+   r2c4 d 336 2nd 1233 Toxic Leech                  bright 0.00 maxl 50
+   r2c5 d 360 2nd 1300 Initiator                    bright 0.00 maxl 51
+   r2c6 d 310 2nd  931 Blood Magic                  bright 0.00 maxl 51
+   r2c7 d  18 2nd  449 Lone Wolf                    bright 0.00 maxl 51
+   r3c0 d 343 2nd 1211 Organic Armor                bright 0.00 maxl 51
+   r3c1 d 758 2nd 1626 Blink                        bright 0.00 maxl 51
+   r3c2 d 215 2nd  950 Proximity Shot               bright 0.00 maxl 48
+   r3c3 d 661 2nd 1266 Human Ballista               bright 0.00 maxl 51
+   r3c4 d 403 2nd 1132 Epidemic                     bright 0.00 maxl 51
+   r3c5 d 472 2nd 1854 Volatile Reaction            bright 0.00 maxl 50
+   r3c6 d 431 2nd 1431 Specialist                   bright 0.00 maxl 51
+   r3c7 d 540 2nd 1127 Inertia                      bright 0.00 maxl 50
+   r4c0 d1050 2nd 1135 Berserk                      bright 0.00 maxl 51
+   r4c1 d1180 2nd 1418 Mana Collector               bright 0.00 maxl 51
+   r4c2 d 973 2nd 1129 Exploit Weakness             bright 0.00 maxl 51
+   r4c3 d 863 2nd 1288 Fortress Master              bright 0.00 maxl 51
+   r4c4 d 839 2nd 1167 Potent Toxins                bright 0.00 maxl 51
+   r4c5 d 680 2nd  961 Big Game Hunter              bright 0.00 maxl 50
+   r4c6 d 803 2nd 1121 Night Owl                    bright 0.00 maxl 51
+   r4c7 d 866 2nd 1196 Dont Panic                   bright 0.00 maxl 51
+===== 3840x2160 3840x2160 ui200.png: scale 1.000, pitch 136.0x152.0, refined origin (1141,660) avgMin 1028.0 =====
+  cells w/ no icon (maxlum<120): 16 -> [(0, 5, 'One by One', 1223), (0, 6, 'Cherry Picking', 1377), (0, 7, 'Cherry Picking', 1315), (1, 1, 'Collateral Damage', 1203), (1, 4, 'Manual Control', 705), (1, 7, 'Quick Reload', 329), (2, 1, 'Hex', 783), (2, 2, 'Hex', 686), (2, 4, 'Manual Control', 763), (3, 0, 'Manual Control', 1017), (3, 2, 'Big Game Hunter', 1265), (4, 0, 'Fatality', 1206), (4, 4, 'Manual Control', 765), (4, 5, 'Blood Magic', 1055), (4, 6, 'Dont Panic', 1798), (4, 7, 'Blood Magic', 1287)]
+  cells w/ dist>250: 40 -> [(0, 0, 'Hex', 1210, 1289), (0, 1, 'One by One', 844, 875), (0, 2, 'Manual Control', 591, 665), (0, 3, 'Potion Throw', 1455, 1583), (0, 4, 'Manual Control', 682, 728), (0, 5, 'One by One', 1223, 1244), (0, 6, 'Cherry Picking', 1377, 1385), (0, 7, 'Cherry Picking', 1315, 1324), (1, 0, 'Critical Carvings', 955, 1085), (1, 1, 'Collateral Damage', 1203, 1204), (1, 2, 'Big Game Hunter', 961, 1109), (1, 3, 'Critical Carvings', 775, 1060), (1, 4, 'Manual Control', 705, 765), (1, 5, 'Quick Reload', 518, 580), (1, 6, 'Quick Reload', 487, 546), (1, 7, 'Quick Reload', 329, 400), (2, 0, 'Hex', 1288, 1302), (2, 1, 'Hex', 783, 878), (2, 2, 'Hex', 686, 805), (2, 3, 'Hex', 763, 830), (2, 4, 'Manual Control', 763, 783), (2, 5, 'Fatality', 955, 987), (2, 6, 'Blink', 1609, 1661), (2, 7, 'Manual Control', 649, 708), (3, 0, 'Manual Control', 1017, 1051), (3, 1, 'Hex', 1224, 1317), (3, 2, 'Big Game Hunter', 1265, 1297), (3, 3, 'Manual Control', 1630, 1645), (3, 4, 'Manual Control', 763, 793), (3, 5, 'Blood Magic', 1403, 1451), (3, 6, 'Organic Armor', 1828, 1843), (3, 7, 'Quick Reload', 1252, 1309), (4, 0, 'Fatality', 1206, 1315), (4, 1, 'Manual Control', 468, 521), (4, 2, 'Manual Control', 1013, 1020), (4, 3, 'Quick Reload', 1021, 1034), (4, 4, 'Manual Control', 765, 799), (4, 5, 'Blood Magic', 1055, 1082), (4, 6, 'Dont Panic', 1798, 1883), (4, 7, 'Blood Magic', 1287, 1322)]
+  cells w/ dist<=150: 0
+   r0c0 d1210 2nd 1289 Hex                          bright 0.10 maxl 166
+   r0c1 d 844 2nd  875 One by One                   bright 0.03 maxl 255
+   r0c2 d 591 2nd  665 Manual Control               bright 0.04 maxl 150
+   r0c3 d1455 2nd 1583 Potion Throw                 bright 0.17 maxl 166
+   r0c4 d 682 2nd  728 Manual Control               bright 0.01 maxl 179
+   r0c5 d1223 2nd 1244 One by One                   bright 0.04 maxl 114
+   r0c6 d1377 2nd 1385 Cherry Picking               bright 0.04 maxl 114
+   r0c7 d1315 2nd 1324 Cherry Picking               bright 0.04 maxl 114
+   r1c0 d 955 2nd 1085 Critical Carvings            bright 0.17 maxl 255
+   r1c1 d1203 2nd 1204 Collateral Damage            bright 0.00 maxl 76
+   r1c2 d 961 2nd 1109 Big Game Hunter              bright 0.01 maxl 255
+   r1c3 d 775 2nd 1060 Critical Carvings            bright 0.23 maxl 255
+   r1c4 d 705 2nd  765 Manual Control               bright 0.00 maxl 85
+   r1c5 d 518 2nd  580 Quick Reload                 bright 0.08 maxl 141
+   r1c6 d 487 2nd  546 Quick Reload                 bright 0.08 maxl 139
+   r1c7 d 329 2nd  400 Quick Reload                 bright 0.00 maxl 63
+   r2c0 d1288 2nd 1302 Hex                          bright 0.04 maxl 255
+   r2c1 d 783 2nd  878 Hex                          bright 0.00 maxl 68
+   r2c2 d 686 2nd  805 Hex                          bright 0.00 maxl 94
+   r2c3 d 763 2nd  830 Hex                          bright 0.10 maxl 230
+   r2c4 d 763 2nd  783 Manual Control               bright 0.00 maxl 103
+   r2c5 d 955 2nd  987 Fatality                     bright 0.04 maxl 236
+   r2c6 d1609 2nd 1661 Blink                        bright 0.02 maxl 255
+   r2c7 d 649 2nd  708 Manual Control               bright 0.03 maxl 235
+   r3c0 d1017 2nd 1051 Manual Control               bright 0.00 maxl 43
+   r3c1 d1224 2nd 1317 Hex                          bright 0.26 maxl 236
+   r3c2 d1265 2nd 1297 Big Game Hunter              bright 0.00 maxl 39
+   r3c3 d1630 2nd 1645 Manual Control               bright 0.07 maxl 233
+   r3c4 d 763 2nd  793 Manual Control               bright 0.01 maxl 251
+   r3c5 d1403 2nd 1451 Blood Magic                  bright 0.07 maxl 255
+   r3c6 d1828 2nd 1843 Organic Armor                bright 0.08 maxl 255
+   r3c7 d1252 2nd 1309 Quick Reload                 bright 0.08 maxl 255
+   r4c0 d1206 2nd 1315 Fatality                     bright 0.00 maxl 72
+   r4c1 d 468 2nd  521 Manual Control               bright 0.41 maxl 171
+   r4c2 d1013 2nd 1020 Manual Control               bright 0.06 maxl 169
+   r4c3 d1021 2nd 1034 Quick Reload                 bright 0.19 maxl 170
+   r4c4 d 765 2nd  799 Manual Control               bright 0.00 maxl 85
+   r4c5 d1055 2nd 1082 Blood Magic                  bright 0.00 maxl 67
+   r4c6 d1798 2nd 1883 Dont Panic                   bright 0.00 maxl 67
+   r4c7 d1287 2nd 1322 Blood Magic                  bright 0.00 maxl 67
