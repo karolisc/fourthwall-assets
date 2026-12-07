@@ -633,7 +633,7 @@
         return d;
     }
 
-    function identifyPerk(ctx, x, y) {
+    function identifyPerk(ctx, x, y, loose) {
         var dna = extractDNA(ctx, x, y);
         
         var options = [];
@@ -643,7 +643,7 @@
             options.push({'name': perks_dna[dnaKey], 'dist': distance})
         });
 
-        if(strict) {
+        if(strict && !loose) {
             var newFinalOptions = [];
             options.forEach(option => {
                 if(perkLocations[option.name].includes(x+","+y))
@@ -661,7 +661,7 @@
             console.log(options);
         }
 
-        return [options[0].name, options.map((x) => x.name).join(',')];    
+        return [options[0].name, options.map((x) => x.name).join(','), options[0].dist];
     }
 
     function setSizeProps(event) {
@@ -861,21 +861,46 @@
                                 yo: yOffsets.map(function(v){return v+360;}),
                                 ss: 1, native: true, dx: 640, dy: 360 });
             }
-            var bestResults = null, bestScore = -1, bestLattice = null;
-            window.__latticeLog = [];
-            lattices.forEach(function(l) {
+            function runPass(l, loose) {
                 CUR_XOFF = l.xo; CUR_YOFF = l.yo; CUR_SEED_SCALE = l.ss;
                 var res = [];
                 for (var gy = 0; gy < 5; gy++)
                     for (var gx = 0; gx < 8; gx++)
-                        res.push(identifyPerk(ctx, gx, gy));
+                        res.push(identifyPerk(ctx, gx, gy, loose));
                 var seen = {};
-                res.forEach(function(r) { seen[r[0]] = 1; });
-                var uniq = Object.keys(seen).length;
-                window.__latticeLog.push({ x0: l.xo[0], y0: l.yo[0], ss: l.ss, uniq: uniq, res: res.map(r => r[0]) });
-                if (uniq > bestScore) { bestScore = uniq; bestResults = res; bestLattice = l; }
+                var avg = 0;
+                res.forEach(function(r) { seen[r[0]] = 1; avg += r[2]; });
+                return { res: res, uniq: Object.keys(seen).length, avg: Math.round(avg/40*10)/10 };
+            }
+            var bestResults = null, bestScore = -1, bestAvg = Infinity, bestLoose = false, bestLattice = null;
+            window.__latticeLog = [];
+            function consider(l, pass, loose) {
+                window.__latticeLog.push({ x0: l.xo[0], y0: l.yo[0], ss: l.ss, loose: loose,
+                                           uniq: pass.uniq, avg: pass.avg, res: pass.res.map(r => r[0]) });
+                if (pass.uniq > bestScore ||
+                    (pass.uniq === bestScore && bestLoose && !loose) ||
+                    (pass.uniq === bestScore && loose === bestLoose && pass.avg < bestAvg - 1)) {
+                    bestScore = pass.uniq; bestAvg = pass.avg; bestLoose = loose;
+                    bestResults = pass.res; bestLattice = l;
+                }
+            }
+            lattices.forEach(function(l) {
+                var strictPass = runPass(l, false);
+                consider(l, strictPass, false);
+                // The strict pass only accepts perks the current perk-locations.json allows
+                // in each slot. A build from an older game version (or a modded run) has
+                // perks in slots the current data forbids and collapses into duplicated
+                // names - the author's own sample.png does. Retry the same lattice
+                // unfiltered and prefer its picks only when they are strictly more unique;
+                // a working capture keeps the strict result untouched.
+                if (strictPass.uniq < 40) consider(l, runPass(l, true), true);
             });
             var gridResults = bestResults;
+            if (bestLattice && !bestLattice.native) {
+                CUR_XOFF = bestLattice.xo; CUR_YOFF = bestLattice.yo; CUR_SEED_SCALE = bestLattice.ss;
+            }
+            if (bestLoose)
+                console.log('perk-locations filter collapsed this build; used unfiltered recognition (see console)');
 
             // The perk-grid overlay and the fixed 1000x564 canvas CSS are calibrated for a
             // 2560x1440 buffer (upscaled 4K stays aligned only because its lattice is
