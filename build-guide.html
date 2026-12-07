@@ -602,9 +602,14 @@
 
     var imageScaler = 1;
     var imageShift = 0;
+    // Lattice the sampler walks, set per recognition pass by recognizeImage():
+    // CUR_XOFF/CUR_YOFF are the already-converted cell origins, CUR_SEED_SCALE scales seed offsets.
+    var CUR_XOFF = xOffsets;
+    var CUR_YOFF = yOffsets;
+    var CUR_SEED_SCALE = 1;
     function getPerkPixel(ctx, x, y, xSeed, ySeed) {        
-        var xToGet = ((xOffsets[x]+xSeed)*imageScaler);
-        var yToGet = (yOffsets[y]+ySeed)*imageScaler
+        var xToGet = CUR_XOFF[x] + xSeed*CUR_SEED_SCALE;
+        var yToGet = CUR_YOFF[y] + ySeed*CUR_SEED_SCALE
         pixelData = ctx.getImageData(xToGet, yToGet, 1, 1);
         
         if(debug) {
@@ -840,13 +845,61 @@
                           canvas.width,                     // Dest Width
                           canvas.height)                    // Dest Height
 
+            // Candidate lattices. The game renders the perk grid at ABSOLUTE pixels
+            // (UI200% -> 136px pitch), independent of the in-game resolution, so the same
+            // 3840x2160 screenshot can sit on two different grids:
+            //  - whole-screen upscale of a 2560x1440@200% game frame: everything x1.5
+            //  - a native 3840x2160@200% game frame: pitch stays 136, the 200%-calibrated
+            //    panel is center-anchored, i.e. shifted by half the resolution delta (+640,+360).
+            // Recognize on every candidate and keep the pass whose 40 picks are most unique;
+            // a wrong lattice collapses into duplicate pick names.
+            var lattices = [{ xo: xOffsets.map(function(v){return v*imageScaler;}),
+                              yo: yOffsets.map(function(v){return v*imageScaler;}),
+                              ss: imageScaler }];
+            if (imgHeight === 2160) {
+                lattices.push({ xo: xOffsets.map(function(v){return v+640;}),
+                                yo: yOffsets.map(function(v){return v+360;}),
+                                ss: 1, native: true, dx: 640, dy: 360 });
+            }
+            var bestResults = null, bestScore = -1, bestLattice = null;
+            window.__latticeLog = [];
+            lattices.forEach(function(l) {
+                CUR_XOFF = l.xo; CUR_YOFF = l.yo; CUR_SEED_SCALE = l.ss;
+                var res = [];
+                for (var gy = 0; gy < 5; gy++)
+                    for (var gx = 0; gx < 8; gx++)
+                        res.push(identifyPerk(ctx, gx, gy));
+                var seen = {};
+                res.forEach(function(r) { seen[r[0]] = 1; });
+                var uniq = Object.keys(seen).length;
+                window.__latticeLog.push({ x0: l.xo[0], y0: l.yo[0], ss: l.ss, uniq: uniq, res: res.map(r => r[0]) });
+                if (uniq > bestScore) { bestScore = uniq; bestResults = res; bestLattice = l; }
+            });
+            var gridResults = bestResults;
+
+            // The perk-grid overlay and the fixed 1000x564 canvas CSS are calibrated for a
+            // 2560x1440 buffer (upscaled 4K stays aligned only because its lattice is
+            // proportional: 136/2560 == 204/3840). A native-4K grid sits at absolute pixels
+            // and would show misaligned on the 3840-wide canvas. When the native lattice
+            // wins, re-display the shot as the exact 2560x1440 crop window the native grid
+            // occupies: pure pixel TRANSLATION (drawImage source-rect 1:1, no scaling), so
+            // buffer geometry and overlay alignment are identical to a 1440 capture.
+            // Sampling already happened on the full frame; the crop covers every read point.
+            if (bestLattice && bestLattice.native) {
+                canvas.width = 2560;
+                canvas.height = 1440;
+                ctx.drawImage(image, bestLattice.dx, bestLattice.dy, 2560, 1440, 0, 0, 2560, 1440);
+                CUR_XOFF = xOffsets; CUR_YOFF = yOffsets; CUR_SEED_SCALE = 1;
+                window.__latticeLog.crop = [bestLattice.dx, bestLattice.dy];
+            }
+
             const perkGrid = document.getElementById('perk-grid');
             perkGrid.innerHTML = '';
             
             var perkNumber = 0;
             for(var y = 0; y < 5; y++) {
                 for(var x = 0; x < 8; x++) {
-                    var result = identifyPerk(ctx, x, y);
+                    var result = gridResults[perkNumber];
                     var perk = result[0];
                     var options = result[1];
 
